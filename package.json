@@ -1,6 +1,6 @@
 {
   "name": "@angelscript-tools/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server that gives AI agents diagnostics, symbol search and host API lookup for AngelScript through the angel_lsp language server.",
   "mcpName": "io.github.angelscript-tools/angelscript-mcp",
   "type": "module",

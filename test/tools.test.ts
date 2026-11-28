@@ -1,4 +1,4 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rm, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createFixture, mainScript, type Fixture } from "./fixture.js";
@@ -36,6 +36,21 @@ describe.skipIf(!LSP_PATH)("tools against a real angel_lsp", () => {
     expect(result.text).toContain("Scripts: 2 .as files");
     expect(result.text).toContain("no-rules-file");
   });
+
+  it("keeps paths relative when the root is given through a link", async () => {
+    const link = `${fixture.root}-link`;
+    await symlink(fixture.root, link, process.platform === "win32" ? "junction" : "dir");
+    const linked = await startServer(link);
+    try {
+      const info = await linked.call("angelscript_project_info");
+      expect(info.text).toContain("Game (scripts/main.as)");
+      const check = await linked.call("angelscript_check", { min_severity: "error" });
+      expect(check.text).toContain("scripts/main.as:17:");
+    } finally {
+      await linked.close();
+      await rm(link, { force: true });
+    }
+  }, 60_000);
 
   it("check reports the injected errors with relative 1-based positions", async () => {
     const result = await server.call("angelscript_check", { min_severity: "error" });

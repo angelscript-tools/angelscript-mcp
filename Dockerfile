@@ -6,7 +6,8 @@ RUN npm ci
 COPY src ./src
 RUN npm run build && npm prune --omit=dev
 
-FROM node:22-slim
+# The angel_lsp Linux build needs glibc 2.38 or newer, which Debian 12 images lack.
+FROM node:22-trixie-slim
 ARG LSP_VERSION
 ARG LSP_BASE_URL=https://github.com/angelscript-tools/angelscript-lsp/releases/download
 LABEL io.modelcontextprotocol.server.name="io.github.angelscript-tools/angelscript-mcp"

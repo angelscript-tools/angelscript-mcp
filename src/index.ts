@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { realpathSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -6,6 +7,18 @@ import { loadWorkspaceSettings } from "./config/settings.js";
 import { LspClient } from "./lsp/client.js";
 import { resolveBinary } from "./lsp/binary.js";
 import { createServer } from "./server.js";
+
+/**
+ * The root as the language server sees it: Windows short names (RUNNER~1) expanded, links resolved.
+ * Module paths only match the root when both spell it the same way.
+ */
+function canonicalRoot(root: string): string {
+  try {
+    return realpathSync.native(root);
+  } catch {
+    return root;
+  }
+}
 
 const HELP = `angelscript-mcp - MCP server for AngelScript (.as) projects
 
@@ -55,7 +68,7 @@ async function main(): Promise<void> {
     return;
   }
   const log = (message: string): void => console.error(`angelscript-mcp: ${message}`);
-  const root = path.resolve(typeof args.root === "string" ? args.root : process.cwd());
+  const root = canonicalRoot(path.resolve(typeof args.root === "string" ? args.root : process.cwd()));
   const settings = (await loadWorkspaceSettings(root)) as Record<string, unknown>;
   if (typeof args.predefined === "string") {
     settings.predefined = { ...(settings.predefined as object | undefined), active: path.resolve(args["predefined"]) };

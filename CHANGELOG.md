@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-28
+
+### Fixed
+
+- Keep module and diagnostic paths relative when the workspace root is given with Windows short names (`RUNNER~1`) or through a symlink or junction. The root is now resolved to the path the language server uses.
+- Build the container image on Debian 13. The `angel_lsp` Linux build needs glibc 2.38 and did not start on the Debian 12 image.
+
+---
+**Full Changelog**: https://github.com/angelscript-tools/angelscript-mcp/compare/v0.1.0...v0.1.1
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
