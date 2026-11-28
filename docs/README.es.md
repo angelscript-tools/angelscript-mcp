@@ -16,7 +16,14 @@ Para una skill que enseña el flujo de trabajo, y para instalaciones en un paso 
 Necesitas Node.js 20 o superior. Añade el servidor a cualquier cliente MCP:
 
 ~~~json
-{ "mcpServers": { "angelscript": { "command": "npx", "args": ["-y", "@angelscript-tools/mcp"] } } }
+{
+  "mcpServers": {
+    "angelscript": {
+      "command": "npx",
+      "args": ["-y", "@angelscript-tools/mcp"]
+    }
+  }
+}
 ~~~
 
 | Cliente | Cómo |

@@ -16,7 +16,14 @@ For a skill that teaches the workflow, and one-step installs for Claude Code, Co
 You need Node.js 20 or newer. Add the server to any MCP client:
 
 ~~~json
-{ "mcpServers": { "angelscript": { "command": "npx", "args": ["-y", "@angelscript-tools/mcp"] } } }
+{
+  "mcpServers": {
+    "angelscript": {
+      "command": "npx",
+      "args": ["-y", "@angelscript-tools/mcp"]
+    }
+  }
+}
 ~~~
 
 | Client | How |
