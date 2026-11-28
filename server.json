@@ -7,12 +7,12 @@
     "url": "https://github.com/angelscript-tools/angelscript-mcp",
     "source": "github"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@angelscript-tools/mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": { "type": "stdio" }
     },
     {

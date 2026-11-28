@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-11-28
+
+### Fixed
+
+- Make the release workflow safe to re-run, and wait for the MCP Registry to see the npm version before it publishes. The 0.1.1 run published npm, the bundle and the image, then the registry answered 404 for a version npm had just listed.
+
+### Changed
+
+- Rewrite the install section as a table of who does what, add the Cursor and VS Code file locations, and explain that `codex exec` needs the server installed globally.
+
+---
+**Full Changelog**: https://github.com/angelscript-tools/angelscript-mcp/compare/v0.1.1...v0.1.2
+
 ## [0.1.1] - 2026-11-28
 
 ### Fixed

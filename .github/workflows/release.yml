@@ -32,15 +32,29 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
 
+      # Every step below can be re-run: a run that failed late (for example at the MCP Registry)
+      # can be started again from the Actions tab without repeating what already succeeded.
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        run: |
+          if npm view "@angelscript-tools/mcp@${VERSION}" version >/dev/null 2>&1; then
+            echo "npm already has ${VERSION}; skipping."
+          else
+            npm publish --provenance --access public
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: Build the .mcpb bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          npm ci --omit=dev
-          npx --yes @anthropic-ai/mcpb pack . "angelscript-mcp-${VERSION}.mcpb"
+          # The registry pins the bundle by checksum, so a re-run must reuse the bundle that was released.
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release download "${GITHUB_REF_NAME}" --pattern "angelscript-mcp-${VERSION}.mcpb"
+          else
+            npm ci --omit=dev
+            npx --yes @anthropic-ai/mcpb pack . "angelscript-mcp-${VERSION}.mcpb"
+          fi
           sha256="$(sha256sum "angelscript-mcp-${VERSION}.mcpb" | cut -d' ' -f1)"
           node -e "
           const fs=require('fs'); const s=JSON.parse(fs.readFileSync('server.json','utf8'));
@@ -67,8 +81,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python -I scripts/extract-release-notes.py --tag "${GITHUB_REF_NAME}" --output notes.md
-          gh release create "${GITHUB_REF_NAME}" "angelscript-mcp-${VERSION}.mcpb" --title "${GITHUB_REF_NAME}" --notes-file notes.md --verify-tag
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists; skipping."
+          else
+            python -I scripts/extract-release-notes.py --tag "${GITHUB_REF_NAME}" --output notes.md
+            gh release create "${GITHUB_REF_NAME}" "angelscript-mcp-${VERSION}.mcpb" --title "${GITHUB_REF_NAME}" --notes-file notes.md --verify-tag
+          fi
 
       - name: Install cosign
         uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
@@ -92,5 +110,17 @@ jobs:
 
       - name: Publish to the MCP Registry
         run: |
+          # The registry checks npm itself and can lag behind `npm publish`: wait for npm, then retry while it answers 404.
+          set -o pipefail
+          for i in $(seq 1 30); do
+            npm view "@angelscript-tools/mcp@${VERSION}" version >/dev/null 2>&1 && break
+            echo "Waiting for npm to list ${VERSION} (${i}/30)"; sleep 10
+          done
+          npm view "@angelscript-tools/mcp@${VERSION}" version >/dev/null || { echo "::error::npm does not list ${VERSION}"; exit 1; }
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish
+          for attempt in $(seq 1 6); do
+            if ./mcp-publisher publish 2>&1 | tee publish.log; then break; fi
+            if grep -qiE "duplicate version|version already exists" publish.log; then echo "The registry already has ${VERSION}; nothing to do."; break; fi
+            if [ "$attempt" = 6 ] || ! grep -q "was not found" publish.log; then echo "::error::MCP Registry publish failed"; exit 1; fi
+            echo "The registry does not see ${VERSION} yet; retrying in 30 s (${attempt}/6)"; sleep 30
+          done

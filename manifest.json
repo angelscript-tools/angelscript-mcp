@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "angelscript-mcp",
   "display_name": "AngelScript",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Compile checks, symbol search and host API lookup for AngelScript scripts.",
   "long_description": "Gives an AI assistant the tools to write AngelScript that runs inside a host application: compile checks that know the host API, symbol search, references, rename and host API lookup. It wraps the angel_lsp language server and downloads it on first use.",
   "author": { "name": "Gaftherman", "url": "https://github.com/angelscript-tools" },

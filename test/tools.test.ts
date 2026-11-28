@@ -1,4 +1,5 @@
-import { readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createFixture, mainScript, type Fixture } from "./fixture.js";
@@ -36,6 +37,28 @@ describe.skipIf(!LSP_PATH)("tools against a real angel_lsp", () => {
     expect(result.text).toContain("Scripts: 2 .as files");
     expect(result.text).toContain("no-rules-file");
   });
+
+  it("project_info lists the host stub on the first call of a minimal project", async () => {
+    const root = await mkdtemp(path.join(os.tmpdir(), "asmcp-min-"));
+    await mkdir(path.join(root, ".vscode"));
+    await mkdir(path.join(root, "api"));
+    await mkdir(path.join(root, "scripts"));
+    await writeFile(path.join(root, "api", "game.as.predefined"), ["namespace Game { void Spawn(); }", ""].join("\n"));
+    await writeFile(path.join(root, "scripts", "main.as"), ["void main()", "{", "    Game::Spawn();", "}", ""].join("\n"));
+    await writeFile(
+      path.join(root, ".vscode", "settings.json"),
+      JSON.stringify({ "angelscript.predefined.active": "${workspaceFolder}/api/game.as.predefined" }),
+    );
+    const minimal = await startServer(root);
+    try {
+      const info = await minimal.call("angelscript_project_info");
+      expect(info.text).toContain("Host API stubs: api/game.as.predefined");
+      expect(info.text).not.toContain("no-predefined");
+    } finally {
+      await minimal.close();
+      await rm(root, { recursive: true, force: true });
+    }
+  }, 60_000);
 
   it("keeps paths relative when the root is given through a link", async () => {
     const link = `${fixture.root}-link`;
