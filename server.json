@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.angelscript-tools/angelscript-mcp",
+  "title": "AngelScript",
+  "description": "Compile checks, symbol search and host API lookup for AngelScript scripts.",
+  "repository": {
+    "url": "https://github.com/angelscript-tools/angelscript-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@angelscript-tools/mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" }
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/angelscript-tools/angelscript-mcp/releases/download/v0.1.0/angelscript-mcp-0.1.0.mcpb",
+      "fileSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "transport": { "type": "stdio" }
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/angelscript-tools/angelscript-mcp:0.1.0",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

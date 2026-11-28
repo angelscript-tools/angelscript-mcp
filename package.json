@@ -1,0 +1,55 @@
+{
+  "name": "@angelscript-tools/mcp",
+  "version": "0.1.0",
+  "description": "MCP server that gives AI agents diagnostics, symbol search and host API lookup for AngelScript through the angel_lsp language server.",
+  "mcpName": "io.github.angelscript-tools/angelscript-mcp",
+  "type": "module",
+  "license": "MIT",
+  "author": "Gaftherman",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/angelscript-tools/angelscript-mcp.git"
+  },
+  "homepage": "https://github.com/angelscript-tools/angelscript-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/angelscript-tools/angelscript-mcp/issues"
+  },
+  "keywords": [
+    "angelscript",
+    "mcp",
+    "model-context-protocol",
+    "language-server",
+    "lsp",
+    "ai-agents"
+  ],
+  "bin": {
+    "angelscript-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "angelLspVersion": "1.2.7",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "jsonc-parser": "^3.3.1",
+    "vscode-jsonrpc": "^10.0.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.3",
+  "name": "angelscript-mcp",
+  "display_name": "AngelScript",
+  "version": "0.1.0",
+  "description": "Compile checks, symbol search and host API lookup for AngelScript scripts.",
+  "long_description": "Gives an AI assistant the tools to write AngelScript that runs inside a host application: compile checks that know the host API, symbol search, references, rename and host API lookup. It wraps the angel_lsp language server and downloads it on first use.",
+  "author": { "name": "Gaftherman", "url": "https://github.com/angelscript-tools" },
+  "repository": { "type": "git", "url": "https://github.com/angelscript-tools/angelscript-mcp" },
+  "homepage": "https://github.com/angelscript-tools/angelscript-mcp",
+  "license": "MIT",
+  "keywords": ["angelscript", "gamedev", "language-server"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js", "--root", "${user_config.project_folder}"]
+    }
+  },
+  "user_config": {
+    "project_folder": {
+      "type": "directory",
+      "title": "Project folder",
+      "description": "The folder that holds your .as scripts and .vscode/settings.json.",
+      "required": true
+    }
+  },
+  "tools": [
+    { "name": "angelscript_project_info", "description": "Engine version, host stubs, modules and setup warnings." },
+    { "name": "angelscript_check", "description": "Compile-check files and list errors with line and column." },
+    { "name": "angelscript_host_api", "description": "Look up a host function, type or enum." },
+    { "name": "angelscript_find_symbol", "description": "Find where a symbol is declared." },
+    { "name": "angelscript_find_references", "description": "List every use of a symbol." },
+    { "name": "angelscript_file_outline", "description": "The structure of one file." },
+    { "name": "angelscript_describe_symbol", "description": "Signature and documentation of a symbol." },
+    { "name": "angelscript_rename_symbol", "description": "Rename a symbol across files." }
+  ],
+  "compatibility": { "runtimes": { "node": ">=20.0.0" } }
+}

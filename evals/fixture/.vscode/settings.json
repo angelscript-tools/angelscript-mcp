@@ -1,0 +1,6 @@
+{
+  "angelscript.include.implicitExtension": true,
+  "angelscript.searchDirectories": ["${workspaceFolder}/scripts"],
+  "angelscript.modules": [{ "name": "Arena", "entry": "${workspaceFolder}/scripts/main.as" }],
+  "angelscript.predefined.active": "${workspaceFolder}/api/game.as.predefined"
+}

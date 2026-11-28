@@ -1,0 +1,44 @@
+<evaluation>
+  <!-- Ten read-only questions about evals/fixture. Run a client with the angelscript MCP server rooted at that folder,
+       ask each question, and compare the final answer with <answer>. See evals/README.md. -->
+  <qa_pair>
+    <question>Which host function creates an enemy, and how many parameters does it take? Answer as "Namespace::Function, N".</question>
+    <answer>Game::SpawnEnemy, 2</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>In which script file, and on which line, is WaveSpawner::SpawnWave declared? Answer as "path:line".</question>
+    <answer>scripts/wave.as:14</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many places in the scripts call ComputeDamage?</question>
+    <answer>1</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What is the return type of Weapon::Strike?</question>
+    <answer>int</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>What are the values of the Difficulty enum, in declaration order? Answer as a comma-separated list.</question>
+    <answer>Easy, Normal, Hard</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Does the host provide a function to teleport an enemy? Answer yes or no.</question>
+    <answer>no</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many compile errors does scripts/broken.as report?</question>
+    <answer>2</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which script methods call Game::Log? Answer as a comma-separated list of Class::method, sorted alphabetically.</question>
+    <answer>Weapon::Strike, WaveSpawner::SpawnWave</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which AngelScript engine version does the project assume, given that it has no rules file?</question>
+    <answer>2.39.0</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Which method of the host class Enemy returns a Vec2?</question>
+    <answer>Position</answer>
+  </qa_pair>
+</evaluation>

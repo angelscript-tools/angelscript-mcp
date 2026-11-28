@@ -1,0 +1,28 @@
+enum Difficulty { Easy, Normal, Hard }
+
+class Vec2 {
+    float x;
+    float y;
+    Vec2();
+    Vec2(float x, float y);
+    // Distance from the origin.
+    float Length() const;
+}
+
+class Enemy {
+    // Current health points.
+    int Health() const;
+    // Removes health points; the enemy dies at zero.
+    void Damage(int amount);
+    // The enemy's position in the world.
+    Vec2 Position() const;
+}
+
+namespace Game {
+    // Writes a line to the game console.
+    void Log(const string &in message);
+    // Creates an enemy by type name, or null when the type is unknown.
+    Enemy@ SpawnEnemy(const string &in type, const Vec2 &in position);
+    // Number of enemies currently alive.
+    int EnemyCount();
+}
