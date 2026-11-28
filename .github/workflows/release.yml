@@ -58,7 +58,10 @@ jobs:
           sha256="$(sha256sum "angelscript-mcp-${VERSION}.mcpb" | cut -d' ' -f1)"
           node -e "
           const fs=require('fs'); const s=JSON.parse(fs.readFileSync('server.json','utf8'));
-          s.packages.find(p=>p.registryType==='mcpb').fileSha256='${sha256}';
+          const m=s.packages.find(p=>p.registryType==='mcpb');
+          m.fileSha256='${sha256}';
+          m.identifier='https://github.com/angelscript-tools/angelscript-mcp/releases/download/${GITHUB_REF_NAME}/angelscript-mcp-${VERSION}.mcpb';
+          s.packages.find(p=>p.registryType==='oci').identifier='ghcr.io/angelscript-tools/angelscript-mcp:${VERSION}';
           fs.writeFileSync('server.json', JSON.stringify(s,null,2)+'\n')"
 
       - uses: docker/setup-buildx-action@v3
