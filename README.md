@@ -134,6 +134,7 @@ Open an [issue](https://github.com/angelscript-tools/angelscript-mcp/issues).
 | [angelscript-jit](https://github.com/angelscript-tools/angelscript-jit) | Optional JIT compiler |
 | [angelscript-engine](https://github.com/angelscript-tools/angelscript-engine) | Patched SDK builds for AngelScript 2.20 to 2.39 |
 | [tree-sitter-angelscript](https://github.com/angelscript-tools/tree-sitter-angelscript) | Tree-sitter grammar the language server uses |
+| [angelscript-api-dumper](https://github.com/angelscript-tools/angelscript-api-dumper) | Writes `.as.predefined` stubs from a running engine |
 
 ## Credits
 
